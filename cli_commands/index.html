@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -501,6 +501,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#posts-room-server-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posts (Room Server Only)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Posts (Room Server Only)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-a-message-as-the-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post a message as the room server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -839,6 +867,17 @@
     <span class="md-ellipsis">
       
         View or change this node's guest password
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-this-nodes-read-only-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change this node's read-only password
       
     </span>
   </a>
@@ -2274,6 +2313,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#posts-room-server-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posts (Room Server Only)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Posts (Room Server Only)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-a-message-as-the-room-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post a message as the room server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#statistics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2612,6 +2679,17 @@
     <span class="md-ellipsis">
       
         View or change this node's guest password
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-this-nodes-read-only-password" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change this node's read-only password
       
     </span>
   </a>
@@ -3504,6 +3582,7 @@
 <ul>
 <li><a href="#operational">Operational</a></li>
 <li><a href="#neighbors-repeater-only">Neighbors</a></li>
+<li><a href="#posts-room-server-only">Posts</a></li>
 <li><a href="#statistics">Statistics</a></li>
 <li><a href="#logging">Logging</a></li>
 <li><a href="#info">Information</a></li>
@@ -3589,6 +3668,14 @@
 <p><strong>Usage:</strong> 
 - <code>discover.neighbors</code></p>
 <hr />
+<h2 id="posts-room-server-only">Posts (Room Server Only)</h2>
+<h3 id="post-a-message-as-the-room-server">Post a message as the room server</h3>
+<p><strong>Usage:</strong>
+- <code>room.post &lt;message&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>message</code>: The text of the post</p>
+<p><strong>Note:</strong> The post is stored and pushed to logged-in clients like a client's post, with the room server as its author.</p>
+<hr />
 <h2 id="statistics">Statistics</h2>
 <h3 id="clear-stats">Clear Stats</h3>
 <p><strong>Usage:</strong> <code>clear stats</code></p>
@@ -3597,6 +3684,35 @@
 <p><strong>Usage:</strong> 
 - <code>stats-core</code></p>
 <p><strong>Serial Only:</strong> Yes</p>
+<p><strong>Note:</strong> Output format: <code>{"battery_mv":&lt;mV&gt;,"uptime_secs":&lt;secs&gt;,"errors":&lt;flags&gt;,"queue_len":&lt;count&gt;}</code></p>
+<p><strong>Note:</strong> <code>errors</code> is a bitmask shown as "Debug flags" in the app's repeater status.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>ERR_EVENT_FULL</code></td>
+<td>A packet failed to send because the memory pool was full.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ERR_EVENT_CAD_TIMEOUT</code></td>
+<td>After waiting 4 seconds for a gap, a packet was transmitted into a busy network.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ERR_EVENT_STARTRX_TIMEOUT</code></td>
+<td>The radio was out of receive mode for more than 8 seconds.</td>
+</tr>
+</tbody>
+</table>
+<p>Flags stay set until the node reboots or <code>clear stats</code> is run.</p>
 <hr />
 <h3 id="radio-stats-noise-floor-last-rssisnr-airtime-receive-errors">Radio Stats - Noise floor, Last RSSI/SNR, Airtime, Receive errors</h3>
 <p><strong>Usage:</strong> <code>stats-radio</code></p>
@@ -3641,6 +3757,9 @@
 <p><strong>Set by build flag:</strong> <code>LORA_FREQ</code>, <code>LORA_BW</code>, <code>LORA_SF</code>, <code>LORA_CR</code></p>
 <p><strong>Default:</strong> <code>869.618,62.5,8,5</code></p>
 <p><strong>Note:</strong> Requires reboot to apply</p>
+<p><strong>Notes:</strong> These settings control the setup of the radio parameters.
+Refer to the node's manual for the correct settings to use.
+<strong>Setting a value too high or too low may violate the laws in your country.</strong></p>
 <hr />
 <h4 id="view-or-change-this-nodes-transmit-power">View or change this node's transmit power</h4>
 <p><strong>Usage:</strong>
@@ -3650,7 +3769,9 @@
 - <code>dbm</code>: Power level in dBm (1-22)</p>
 <p><strong>Set by build flag:</strong> <code>LORA_TX_POWER</code></p>
 <p><strong>Default:</strong> Varies by board</p>
-<p><strong>Notes:</strong> This setting only controls the power level of the LoRa chip. Some nodes have an additional power amplifier stage which increases the total output. Refer to the node's manual for the correct setting to use. <strong>Setting a value too high may violate the laws in your country.</strong></p>
+<p><strong>Notes:</strong> This setting only controls the power level of the LoRa chip. Some nodes have an additional power amplifier stage which increases the total output.
+Refer to the node's manual for the correct setting to use.
+<strong>Setting a value too high may violate the laws in your country.</strong></p>
 <hr />
 <h4 id="change-the-radio-parameters-for-a-set-duration">Change the radio parameters for a set duration</h4>
 <p><strong>Usage:</strong> 
@@ -3661,6 +3782,9 @@
 - <code>sf</code>: Spreading factor (5-12)
 - <code>cr</code>: Coding rate (5-8)
 - <code>timeout_mins</code>: Duration in minutes (must be &gt; 0)</p>
+<p><strong>Notes:</strong> These settings control the setup of the radio parameters.
+Refer to the node's manual for the correct settings to use.
+<strong>Setting a value too high or too low may violate the laws in your country.</strong></p>
 <p><strong>Note:</strong> This is not saved to preferences and will clear on reboot</p>
 <hr />
 <h4 id="view-or-change-this-nodes-frequency">View or change this node's frequency</h4>
@@ -3762,6 +3886,17 @@
 - <code>password</code>: Guest password</p>
 <p><strong>Set by build flag:</strong> <code>ROOM_PASSWORD</code> (Room Server only)</p>
 <p><strong>Default:</strong> <code>&lt;blank&gt;</code></p>
+<hr />
+<h4 id="view-or-change-this-nodes-read-only-password">View or change this node's read-only password</h4>
+<p><strong>Usage:</strong>
+- <code>get ro.password</code>
+- <code>set ro.password &lt;password&gt;</code>
+- <code>set ro.password</code> (clears it)</p>
+<p><strong>Parameters:</strong>
+- <code>password</code>: Read-only password, must differ from the admin and guest passwords</p>
+<p><strong>Default:</strong> <code>&lt;blank&gt;</code> (read-only logins disabled)</p>
+<p><strong>Note:</strong> Repeater and Sensor only. Logins with this password get the read-only role (full telemetry, subscriptions) but are not saved to the ACL, so changing it revokes access after the next reboot. On a sensor, location is withheld from these logins.</p>
+<p><strong>Note:</strong> On a sensor, a blank guest password disables guest logins.</p>
 <hr />
 <h4 id="view-or-change-this-nodes-owner-info">View or change this node's owner info</h4>
 <p><strong>Usage:</strong>
@@ -3881,6 +4016,8 @@
 <blockquote>
 <p><strong>Note:</strong> Added in firmware v1.15.0</p>
 </blockquote>
+<p><strong>Notes:</strong> Refer to the node's manual for the correct settings to use.
+<strong>Setting a value too high may violate the laws in your country.</strong></p>
 <hr />
 <h4 id="view-or-change-the-airtime-factor-duty-cycle-limit">View or change the airtime factor (duty cycle limit)</h4>
 <blockquote>

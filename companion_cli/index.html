@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -451,6 +451,17 @@
     <span class="md-ellipsis">
       
         Fine-tune the battery reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-buzzer-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the buzzer state
       
     </span>
   </a>
@@ -943,6 +954,17 @@
     <span class="md-ellipsis">
       
         Control if eink screen should be blanked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-message-previews-when-the-eink-screen-turns-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep message previews when the eink screen turns off
       
     </span>
   </a>
@@ -1446,6 +1468,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#view-or-change-the-buzzer-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View or change the buzzer state
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1939,6 +1972,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#keep-message-previews-when-the-eink-screen-turns-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep message previews when the eink screen turns off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#maximum-number-of-partial-refreshes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2039,6 +2083,15 @@
 - <code>value</code>: ADC multiplier (0.0-10.0)</p>
 <p><strong>Default:</strong> <code>0.0</code> (value defined by board)</p>
 <p><strong>Note:</strong> Returns "Error: unsupported" if the board doesn't support it. Same command as on repeaters, for boards whose battery divider resistors vary (e.g. DIY ProMicro / Faketec).</p>
+<hr />
+<h4 id="view-or-change-the-buzzer-state">View or change the buzzer state</h4>
+<p><strong>Usage:</strong>
+- <code>get buzzer</code>
+- <code>set buzzer &lt;state&gt;</code></p>
+<p><strong>Parameters:</strong>
+- <code>state</code>: <code>on</code>|<code>off</code></p>
+<p><strong>Default:</strong> <code>on</code></p>
+<p><strong>Note:</strong> Only available on boards with a buzzer (<code>PIN_BUZZER</code>). This is the same setting as the buzzer toggle in the device UI.</p>
 <hr />
 <h3 id="radio">Radio</h3>
 <p>Radio parameters are common to all roles and handled by <code>CommonRadioPrefs</code>.</p>
@@ -2379,6 +2432,16 @@ If <code>backlight_delay</code> is set to <code>0</code> then this setting has n
 <p><strong>Note:</strong>
 If disabled, when screen is shut the displays stays on screen and is not updated (an sleep icons covers battery to show the screen is sleeping).</p>
 <p>When screen is blanked, the controller is also put into hibernation, which should preserve the screen a little and some battery ...</p>
+<hr />
+<h4 id="keep-message-previews-when-the-eink-screen-turns-off">Keep message previews when the eink screen turns off</h4>
+<p><strong>Usage:</strong>
+- <code>set ui.auto_off_keep_msgs &lt;state&gt;</code>
+- <code>get ui.auto_off_keep_msgs</code></p>
+<p><strong>Parameters:</strong>
+- <code>state</code>: <code>0</code> (disable) or <code>1</code> (enable)</p>
+<p><strong>Default:</strong> <code>1</code></p>
+<p><strong>Note:</strong>
+Only has an effect when <code>ui.auto_off_blank</code> is enabled. If the message preview screen is showing when the screen turns off, it is left on screen instead of being blanked.</p>
 <hr />
 <h4 id="maximum-number-of-partial-refreshes">Maximum number of partial refreshes</h4>
 <p><strong>Usage:</strong>
